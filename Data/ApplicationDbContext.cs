@@ -17,6 +17,10 @@ namespace HRMSMVC.Data
         public DbSet<Manager> Managers { get; set; }
         public DbSet<Employee> Employees { get; set; }
         public DbSet<EventType> EventTypes { get; set; }
+        public DbSet<EventList> EventLists { get; set; }
+        public DbSet<Trainer> Trainers { get; set; }
+        public DbSet<TrainingType> TrainingTypes { get; set; }
+        public DbSet<Training> Trainings { get; set; }
 
     }
 }

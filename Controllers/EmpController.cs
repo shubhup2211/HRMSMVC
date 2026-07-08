@@ -499,14 +499,6 @@ namespace HRMSMVC.Controllers
             return View(emp);
         }
 
-        public IActionResult AddEvent()
-        {
-            EventTypeCombine ev = new EventTypeCombine();
 
-            ev.EventTypeList = db.EventTypes.ToList();
-            ev.EventTypes = new EventType();
-
-            return View(ev);
-        }
     }
 }

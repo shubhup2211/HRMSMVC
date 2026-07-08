@@ -1,0 +1,85 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model TrainingCombine
+<form method="post" asp-action="EditTraining">
+
+    <div class="form-group">
+        <label asp-for="Training.TrainingId" class="control-label"><h6>Training Id:</h6></label>
+        <input asp-for="Training.TrainingId" readonly class="form-control" required />
+        <span asp-validation-for="Training.TrainingId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Training.TrainerId" class="control-label"><h6>Trainer:</h6></label>
+        <select asp-for="Training.TrainerId" class="form-control" required>
+            <option value="" disabled selected>--Select Trainer--</option>
+            @foreach (var t in Model.TrainerList)
+            {
+                <option value="@t.TrainerId">@t.FirstName @t.LastName</option>
+            }
+        </select>
+        <span asp-validation-for="Training.TrainerId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Training.TrainingTypeId" class="control-label"><h6>Training Type:</h6></label>
+        <select asp-for="Training.TrainingTypeId" class="form-control" required>
+            <option value="" disabled selected>--Select Training Type--</option>
+            @foreach (var tt in Model.TrainingTypeList)
+            {
+                <option value="@tt.TrainingTypeId">@tt.Type</option>
+            }
+        </select>
+        <span asp-validation-for="Training.TrainingTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Training.EmployeeId" class="control-label"><h6>Employee:</h6></label>
+        <select asp-for="Training.EmployeeId" class="form-control" required>
+            <option value="" disabled selected>--Select Employee--</option>
+            @foreach (var emp in Model.EmployeeList)
+            {
+                <option value="@emp.EmployeeId">@emp.Name</option>
+            }
+        </select>
+        <span asp-validation-for="Training.EmployeeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Training.Description" class="control-label"><h6>Description:</h6></label>
+        <textarea asp-for="Training.Description" class="form-control"></textarea>
+        <span asp-validation-for="Training.Description" class="text-danger"></span>
+    </div>
+
+    <div class="modal-body">
+        <div class="form-group">
+            <label asp-for="Training.StartDate" class="control-label"><h6>Start Date:</h6></label>
+            <input asp-for="Training.StartDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" required />
+            <span asp-validation-for="Training.StartDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Training.EndDate" class="control-label"><h6>End Date:</h6></label>
+            <input asp-for="Training.EndDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" required />
+            <span asp-validation-for="Training.EndDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Training.Status" class="control-label"><h6>Status:</h6></label>
+            <select asp-for="Training.Status" class="form-control" required>
+                <option value="" disabled selected>--Select Status--</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+            <span asp-validation-for="Training.Status" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+</form>

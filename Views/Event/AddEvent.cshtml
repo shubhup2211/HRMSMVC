@@ -21,12 +21,13 @@
             <th scope="col">Id</th>
             <th scope="col">Event Name</th>
             <th scope="col">Color</th>
-            <th scope="col">Sample</th>        
+            <th scope="col">Sample</th>
+            <th scope="col">Action</th>
         </tr>
     </thead>
     <tbody class="table-group-divider">
-            @foreach (var item in Model.EventTypeList)
-            {
+        @foreach (var item in Model.EventTypeList)
+        {
             <tr>
                 <th scope="row">@item.EventId</th>
                 <td>@item.EventName</td>
@@ -35,14 +36,17 @@
                     <div style="width: 30px; height: 30px; background-color: @item.Color; border-radius: 50%;">
                     </div>
                 </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-danger form-control" asp-controller="Event" asp-action="DeleteEvent" asp-route-id="@item.EventId">Delete</a>
+                    </td>
             </tr>
-            }
+        }
     </tbody>
 </table>
 
 
 <!--Alert for Add dep-->
-@if(ViewBag.Success != null)
+@if (ViewBag.Success != null)
 {
     <script>alert("@ViewBag.Success");</script>
 }
@@ -50,45 +54,38 @@ else if (ViewBag.Delete != null)
 {
     <script>alert("@ViewBag.Delete");</script>
 }
-else if (ViewBag.Update != null)
+else if (ViewBag.DelError != null)
 {
-    <script>alert("@ViewBag.Update");</script>
+    <script>alert("@ViewBag.DelError");</script>
 }
-else if (ViewBag.Exist != null)
-{
-    <script>alert("@ViewBag.Exist");</script>
-}
+
 
 <!-- Add Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Department</h1>
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Name</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="post">
-            <div class="modal-body">
-                <div class="form-group">
-                    <label asp-for="Departments.Name" class="control-label"><h6>Department Name:</h6></label>
-                        <input asp-for="Departments.Name" class="form-control" required />
-                        <span asp-validation-for="Departments.Name" class="text-danger"></span>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label asp-for="EventTypes.EventName" class="control-label"><h6>Event Name:</h6></label>
+                        <input asp-for="EventTypes.EventName" class="form-control" required />
+                        <span asp-validation-for="EventTypes.EventName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EventTypes.Color" class="control-label"><h6>Color</h6></label>
+                        <input asp-for="EventTypes.Color" type="color" class="form-control form-control-color"  required />
+                        <span asp-validation-for="EventTypes.Color" class="text-danger"></span>
                     </div>
 
-                <div class="form-group">
-                        <label asp-for="Departments.Status" class="control-label"><h6>Status:</h6></label>
-                        <select asp-for="Departments.Status" class="form-control" required>
-                        <option value="" disabled selected>--Select Status--</option>
-                        <option value="Active">Active</option>
-                        <option value="Inactive">Inactive</option>
-                    </select>
-                        <span asp-validation-for="Departments.Status" class="text-danger"></span>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Add</button>
-            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </div>
             </form>
         </div>
     </div>
