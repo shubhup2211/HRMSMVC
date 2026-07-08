@@ -1,0 +1,172 @@
+@model EmployeeCombine
+
+
+@{
+
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Employee</h4>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <b>+ Add Employee </b>
+    </button>
+</div>
+<hr />
+
+<!-- Table-->
+<table class="table table-bordered align-middle">
+    <thead class="btn-primary">
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">ProfilePhoto</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Designation</th>
+            <th scope="col">Manager</th>
+            <th scope="col">DOJ</th>
+            <th scope="col">Status</th>
+            <th scope="col">CreatedAt</th>
+            <th scope="col">ModifyAt</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+        @foreach (var item in Model.EmployeeList)
+        {
+            <tr>
+                <th scope="row">@item.EmployeeId</th>
+                <td> <img src="@item.ProfilePhoto" width="60" height="60" 
+                 style="object-fit:cover;border-radius:50%;" /> 
+               </td>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@(Model.DesignationList?.FirstOrDefault(d => d.DesignationId == item.DesignationId)?.DesignationName)</td>
+                <td>@(Model.ManagerList?.FirstOrDefault(m => m.ManagerId == item.ManagerId)?.ManagerName)</td>
+                <td>@item.DOJ.ToString("yyyy-MM-dd")</td>
+                <td>@item.Status</td>
+                <td>@item.CreatedAt</td>
+                <td>@item.ModifyAt</td>
+                <td class="d-flex justify-content-between align-items-center mb-3">
+                    <a class="btn btn-sm btn-outline-success form-control" asp-controller="Emp" asp-action="EditEmployee" asp-route-id="@item.EmployeeId">Edit</a>&nbsp;
+                    <a class="btn btn-sm btn-outline-danger form-control" asp-controller="Emp" asp-action="DeleteEmployee" asp-route-id="@item.EmployeeId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<!--Alert for Add employee-->
+@if (ViewBag.Success != null)
+{
+    <script>alert("@ViewBag.Success");</script>
+}
+else if (ViewBag.Delete != null)
+{
+    <script>alert("@ViewBag.Delete");</script>
+}
+else if (ViewBag.Update != null)
+{
+    <script>alert("@ViewBag.Update");</script>
+}
+
+<!-- Add Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Employee</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label asp-for="Employees.ProfilePhoto" class="control-label"><h6>Profile Photo:</h6></label>
+                        <input type="file" name="ProfilePhoto" class="form-control" />
+                        <span asp-validation-for="Employees.ProfilePhoto" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.Name" class="control-label"><h6>Name:</h6></label>
+                        <input asp-for="Employees.Name" class="form-control" required />
+                        <span asp-validation-for="Employees.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.Email" class="control-label"><h6>Email:</h6></label>
+                        <input asp-for="Employees.Email" type="email" class="form-control" required />
+                        <span asp-validation-for="Employees.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label"><h6>Role:</h6></label>
+                        <select name="RoleId" class="form-control">
+                            <option value="" disabled selected>--Select Role--</option>
+                            @foreach (var r in Model.RoleList)
+                            {
+                                <option value="@r.RoleId">@r.RoleName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label"><h6>Department:</h6></label>
+                        <select name="DepartmentId" class="form-control">
+                            <option value="" disabled selected>--Select Department--</option>
+                            @foreach (var dep in Model.DepartmentList)
+                            {
+                                <option value="@dep.Id">@dep.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.ManagerId" class="control-label"><h6>Manager:</h6></label>
+                        <select asp-for="Employees.ManagerId" class="form-control" required>
+                            <option value="" disabled selected>--Select Manager--</option>
+                            @foreach (var m in Model.ManagerList)
+                            {
+                                <option value="@m.ManagerId">@m.ManagerName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Employees.ManagerId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.DesignationId" class="control-label"><h6>Designation:</h6></label>
+                        <select asp-for="Employees.DesignationId" class="form-control" required>
+                            <option value="" disabled selected>--Select Designation--</option>
+                            @foreach (var d in Model.DesignationList)
+                            {
+                                <option value="@d.DesignationId">@d.DesignationName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Employees.DesignationId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.DOJ" class="control-label"><h6>Date of Joining:</h6></label>
+                        <input asp-for="Employees.DOJ" type="date" class="form-control" required />
+                        <span asp-validation-for="Employees.DOJ" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Employees.Status" class="control-label"><h6>Status:</h6></label>
+                        <select asp-for="Employees.Status" class="form-control" required>
+                            <option value="" disabled selected>--Select Status--</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                        <span asp-validation-for="Employees.Status" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

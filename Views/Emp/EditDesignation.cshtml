@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model DesignationCombine
+
+<form method="post" asp-action="EditDesignation">
+
+    <div class="form-group">
+        <label asp-for="Designations.DesignationId" class="control-label"><h6>Designation Id:</h6></label>
+        <input asp-for="Designations.DesignationId" readonly class="form-control" required />
+        <span asp-validation-for="Designations.DesignationId" class="text-danger"></span>
+    </div>
+
+        <div class="form-group">
+            <label asp-for="Designations.DesignationName" class="control-label"><h6>Designation Name:</h6></label>
+            <input asp-for="Designations.DesignationName" class="form-control" required />
+            <span asp-validation-for="Designations.DesignationName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Designations.DepartmentId" class="control-label"><h6>Department:</h6></label>
+            <select asp-for="Designations.DepartmentId" class="form-control" required>
+                <option value="" disabled selected>--Select Department--</option>
+                @foreach (var dep in Model.DepartmentList)
+                {
+                    <option value="@dep.Id">@dep.Name</option>
+                }
+            </select>
+            <span asp-validation-for="Designations.DepartmentId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Designations.Status" class="control-label"><h6>Status:</h6></label>
+            <select asp-for="Designations.Status" class="form-control" required>
+                <option value="" disabled selected>--Select Status--</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+            <span asp-validation-for="Designations.Status" class="text-danger"></span>
+        </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+</form>
+

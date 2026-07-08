@@ -1,0 +1,78 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model EmployeeCombine
+
+<form method="post" asp-action="EditEmployee" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label asp-for="Employees.EmployeeId" class="control-label"><h6>Employee Id:</h6></label>
+        <input asp-for="Employees.EmployeeId" readonly class="form-control" required />
+        <span asp-validation-for="Employees.EmployeeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.ProfilePhoto" class="control-label"><h6>Profile Photo:</h6></label>
+        <input type="file" name="ProfilePhoto" class="form-control" />
+        <span asp-validation-for="Employees.ProfilePhoto" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.Name" class="control-label"><h6>Name:</h6></label>
+        <input asp-for="Employees.Name" class="form-control" required />
+        <span asp-validation-for="Employees.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.Email" class="control-label"><h6>Email:</h6></label>
+        <input asp-for="Employees.Email" type="email" class="form-control" required />
+        <span asp-validation-for="Employees.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.ManagerId" class="control-label"><h6>Manager:</h6></label>
+        <select asp-for="Employees.ManagerId" class="form-control" required>
+            <option value="" disabled selected>--Select Manager--</option>
+            @foreach (var m in Model.ManagerList)
+            {
+                <option value="@m.ManagerId">@m.ManagerName</option>
+            }
+        </select>
+        <span asp-validation-for="Employees.ManagerId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.DesignationId" class="control-label"><h6>Designation:</h6></label>
+        <select asp-for="Employees.DesignationId" class="form-control" required>
+            <option value="" disabled selected>--Select Designation--</option>
+            @foreach (var d in Model.DesignationList)
+            {
+                <option value="@d.DesignationId">@d.DesignationName</option>
+            }
+        </select>
+        <span asp-validation-for="Employees.DesignationId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.DOJ" class="control-label"><h6>Date of Joining:</h6></label>
+        <input asp-for="Employees.DOJ" type="date" class="form-control" required />
+        <span asp-validation-for="Employees.DOJ" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Employees.Status" class="control-label"><h6>Status:</h6></label>
+        <select asp-for="Employees.Status" class="form-control" required>
+            <option value="" disabled selected>--Select Status--</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+        <span asp-validation-for="Employees.Status" class="text-danger"></span>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+</form>

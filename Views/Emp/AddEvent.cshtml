@@ -1,0 +1,96 @@
+﻿@model EventTypeCombine
+
+
+@{
+
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Event Type</h4>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <b>+ Add Event Type </b>
+    </button>
+</div>
+<hr />
+
+<!-- Table-->
+<table class="table table-bordered align-middle">
+    <thead class="btn-primary">
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Event Name</th>
+            <th scope="col">Color</th>
+            <th scope="col">Sample</th>        
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+            @foreach (var item in Model.EventTypeList)
+            {
+            <tr>
+                <th scope="row">@item.EventId</th>
+                <td>@item.EventName</td>
+                <td>@item.Color</td>
+                <td>
+                    <div style="width: 30px; height: 30px; background-color: @item.Color; border-radius: 50%;">
+                    </div>
+                </td>
+            </tr>
+            }
+    </tbody>
+</table>
+
+
+<!--Alert for Add dep-->
+@if(ViewBag.Success != null)
+{
+    <script>alert("@ViewBag.Success");</script>
+}
+else if (ViewBag.Delete != null)
+{
+    <script>alert("@ViewBag.Delete");</script>
+}
+else if (ViewBag.Update != null)
+{
+    <script>alert("@ViewBag.Update");</script>
+}
+else if (ViewBag.Exist != null)
+{
+    <script>alert("@ViewBag.Exist");</script>
+}
+
+<!-- Add Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Department</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label asp-for="Departments.Name" class="control-label"><h6>Department Name:</h6></label>
+                        <input asp-for="Departments.Name" class="form-control" required />
+                        <span asp-validation-for="Departments.Name" class="text-danger"></span>
+                    </div>
+
+                <div class="form-group">
+                        <label asp-for="Departments.Status" class="control-label"><h6>Status:</h6></label>
+                        <select asp-for="Departments.Status" class="form-control" required>
+                        <option value="" disabled selected>--Select Status--</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                        <span asp-validation-for="Departments.Status" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+

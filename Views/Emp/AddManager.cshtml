@@ -1,0 +1,157 @@
+@model ManagerCombine
+
+
+@{
+
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Manager</h4>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        <b>+ Add Manager </b>
+    </button>
+</div>
+<hr />
+
+<!-- Table-->
+<table class="table table-bordered align-middle">
+    <thead class="btn-primary">
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Manager Name</th>
+            <th scope="col">Department</th>
+            <th scope="col">Status</th>
+            <th scope="col">CreatedAt</th>
+            <th scope="col">ModifyAt</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody class="table-group-divider">
+            @foreach (var item in Model.ManagerList)
+            {
+            <tr>
+                <th scope="row">@item.ManagerId</th>
+                <td>@item.ManagerName</td>
+                <td>@(Model.DepartmentList?.FirstOrDefault(d => d.Id == item.DepartmentId)?.Name)</td>
+                <td>@item.Status</td>
+                <td>@item.CreatedAt</td>
+                <td>@item.ModifyAt</td>
+                <td class="d-flex justify-content-between align-items-center mb-3">
+                    <a class="btn btn-sm btn-outline-success form-control" asp-controller="Emp" asp-action="EditManager" asp-route-id="@item.ManagerId">Edit</a>&nbsp;
+                    <a class="btn btn-sm btn-outline-danger form-control" asp-controller="Emp" asp-action="DeleteManager" asp-route-id="@item.ManagerId">Delete</a>
+                </td>
+            </tr>
+            }
+    </tbody>
+</table>
+
+
+<!--Alert for Add manager-->
+@if(ViewBag.Success != null)
+{
+    <script>alert("@ViewBag.Success");</script>
+}
+else if (ViewBag.Delete != null)
+{
+    <script>alert("@ViewBag.Delete");</script>
+}
+else if (ViewBag.Update != null)
+{
+    <script>alert("@ViewBag.Update");</script>
+}
+
+<!-- Add Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add Manager</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label asp-for="Managers.ManagerName" class="control-label"><h6>Manager Name:</h6></label>
+                        <input asp-for="Managers.ManagerName" class="form-control" required />
+                        <span asp-validation-for="Managers.ManagerName" class="text-danger"></span>
+                    </div>
+
+                <div class="form-group">
+                    <label asp-for="Managers.DepartmentId" class="control-label"><h6>Department:</h6></label>
+                    <select asp-for="Managers.DepartmentId" class="form-control" required>
+                        <option value="" disabled selected>--Select Department--</option>
+                        @foreach (var dep in Model.DepartmentList)
+                        {
+                            <option value="@dep.Id">@dep.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Managers.DepartmentId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                        <label asp-for="Managers.Status" class="control-label"><h6>Status:</h6></label>
+                        <select asp-for="Managers.Status" class="form-control" required>
+                        <option value="" disabled selected>--Select Status--</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                        <span asp-validation-for="Managers.Status" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--Edit-->
+<div class="modal fade" id="UpdateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="updateModalLabel">Update Manager</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="EditManager">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label asp-for="Managers.ManagerName" class="control-label"><h6>Manager Name:</h6></label>
+                        <input asp-for="Managers.ManagerName" class="form-control" required />
+                        <span asp-validation-for="Managers.ManagerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Managers.DepartmentId" class="control-label"><h6>Department:</h6></label>
+                        <select asp-for="Managers.DepartmentId" class="form-control" required>
+                            <option value="" disabled selected>--Select Department--</option>
+                            @foreach (var dep in Model.DepartmentList)
+                            {
+                                <option value="@dep.Id">@dep.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Managers.DepartmentId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Managers.Status" class="control-label"><h6>Status:</h6></label>
+                        <select asp-for="Managers.Status" class="form-control" required>
+                            <option value="" disabled selected>--Select Status--</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                        <span asp-validation-for="Managers.Status" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
